@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, cayangkuu ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #ffeef3;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Background hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.4;
+      animation: float 12s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(20px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 105, 180, 0.15);
+      color: #ff3b8d;
+      font-size: 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+      color: #ff3b8d;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    p.lead {
+      max-width: 550px;
+      margin: 0 auto 1.5rem;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      background: #ff3b8d;
+      color: white;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(255, 59, 141, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 59, 141, 0.45);
+    }
+
+    .photo-frame {
+      margin-top: 1.8rem;
+      width: 260px;
+      height: 260px;
+      border-radius: 24px;
+      border: 4px solid #fff;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(135deg, #ffd1e8, #ffe7f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 22px;
+      padding: 1.5rem 1.3rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #ff3b8d;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: #ffe0ef;
+      color: #c2185b;
+      margin-bottom: 0.6rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #ff3b8d;
+    }
+
+    blockquote {
+      margin: 0.5rem 0;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid #ff3b8d;
+      background: #fff4f9;
+      border-radius: 0 14px 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+    }
+
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ffe1f0;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .emoji-big {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      padding-bottom: 2rem;
+      color: #777;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        padding-top: 3rem;
+      }
+
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      section {
+        padding: 1.8rem 1.7rem;
+      }
+
+      .photo-frame {
+        width: 300px;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Hearts -->
+  <div class="hearts">
+    <div class="heart" style="left:5%; animation-delay:0s;">❤️</div>
+    <div class="heart" style="left:25%; animation-delay:3s;">💗</div>
+    <div class="heart" style="left:50%; animation-delay:1.5s;">💕</div>
+    <div class="heart" style="left:70%; animation-delay:4.5s;">💖</div>
+    <div class="heart" style="left:90%; animation-delay:2.2s;">💝</div>
+  </div>
+
+  <!-- Hero / Opening -->
+  <header>
+    <span class="badge">Untuk kamu, birthday girl-ku 🎂</span>
+    <h1>Happy Birthday, cayangkuu ❤️</h1>
+    <h2>Website kecil dari orang yang paling nge-fans sama kamu.</h2>
+    <p class="lead">
+      Hari ini bukan cuma hari ulang tahun kamu, tapi juga hari dimana dunia ketambahan
+      satu orang paling spesial: <b>cayangkuu</b>. Jadi, aku bikin sesuatu yang bisa kamu baca
+      kapan pun kamu kangen… aku harap sering baca ini saat marah. 😆
+    </p>
+    <a href="#story" class="btn">Scroll pelan-pelan ya, cayangkuu ↓</a>
+
+    <div class="photo-frame">
+      <!-- Ganti src dengan foto kalian -->
+      <img src="img/foto-utama.jpg" alt="Foto aku dan cayangkuu" />
+    </div>
+  </header>
+
+  <main>
+    <!-- Cerita singkat -->
+    <section id="story">
+      <div class="pill">Cerita kita 💌</div>
+      <h3>Dari pertama ketemu sampai sekarang, aku nggak pernah nyesel kenal kamu.</h3>
+      <p>
+        Dulu aku kira hidup aku biasa-biasa aja. Sampai suatu hari Allah lagi baik banget
+        dan ngenalin aku sama satu manusia random yang ternyata sekarang jadi <b>dunia</b> aku:
+        <b>cayangkuu</b>.
+      </p>
+      <p>
+        Sejak saat itu, chat aku jadi lebih berwarna, hari-hari aku jadi lebih rame, dan senyum aku
+        jadi lebih gampang muncul, cuma gara-gara satu notifikasi dari kamu. 😊
+      </p>
+      <blockquote>
+        "Kalau ada ranking orang paling bikin aku bahagia, kamu pasti juara 1, 2, 3-nya,
+        soalnya aku nggak kasih slot buat orang lain. Cuma kamu <b>cayangkuu</b>."
+      </blockquote>
+    </section>
+
+    <!-- 10 hal lucu / romantis -->
+    <section>
+      <div class="pill">10 hal tentang kamu 🫶</div>
+      <h3>Hal-hal kecil tentang kamu yang bikin aku susah berpaling</h3>
+      <ul>
+        <li>Cara <b>cayangkuu</b> ketawa, apalagi kalau udah nggak kuat ketawa tapi masih ketawa. 🤣</li>
+        <li>Kalau lagi ngambek tapi masih jawab chat aku… pelan-pelan, tapi tetep jawab. 😏</li>
+        <li>Cara kamu bilang “iyaaa” yang bikin aku pengen bilang “oke sayang” tiap detik. 🙈</li>
+        <li>Wajah ngantuk kamu yang entah kenapa malah bikin aku makin sayang.</li>
+        <li>Cara kamu cerita hal-hal receh tapi matamu ikut happy. ✨</li>
+        <li>Suara kamu, bahkan waktu cuma bilang, “kamu lagi apa?”</li>
+        <li>Sabar banget ngadepin aku, padahal aku tau aku kadang ngeselin. 😆</li>
+        <li>Kalau kamu cemburu diem-diem, tapi aku pura-pura nggak tau biar kamu cerita. 😜</li>
+        <li>Doa-doa kamu buat aku, yang kadang kamu bisikin pelan lewat chat.</li>
+        <li>Dan yang paling penting: kamu tetap pilih aku, dari sekian banyak pilihan di dunia ini. 💖</li>
+      </ul>
+    </section>
+
+    <!-- Gombalan lucu -->
+    <section>
+      <div class="pill">Gombalan manis dikit boleh lah 😝</div>
+      <h3>Beberapa kalimat sok puitis dari fans beratmu</h3>
+      <blockquote>
+        "Kalau disuruh milih antara napas sama <b>cayangkuu</b>, aku bakal milih napas...
+        soalnya kalau aku nggak napas, aku nggak bisa sayangin <b>cayangkuu</b> terus-terusan."
+      </blockquote>
+      <blockquote>
+        "Orang bilang yang manis itu gula, tapi menurut aku, gula mah biasa…
+        yang luar biasa manis itu senyumnya <b>cayangkuu</b>."
+      </blockquote>
+      <blockquote>
+        "Aku nggak janji bisa jadi yang paling sempurna, tapi aku janji bakal jadi
+        orang yang paling niat jaga <b>cayangkuu</b>."
+      </blockquote>
+    </section>
+
+    <!-- Galeri foto -->
+    <section>
+      <div class="pill">Galeri kenangan kita 📸</div>
+      <h3>Beberapa potongan momen yang bikin aku bersyukur punya kamu</h3>
+      <p>
+        Ini cuma sedikit dari banyak banget momen yang kita punya. Tapi tiap foto di sini
+        punya satu benang merah yang sama: <b>ada aku dan ada cayangkuu</b>.
+      </p>
+      <div class="gallery">
+        <!-- Ganti src dengan foto kalian sendiri -->
+        <div class="gallery-item">
+          <img src="img/foto1.jpg" alt="Kenangan 1" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/foto2.jpg" alt="Kenangan 2" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/foto3.jpg" alt="Kenangan 3" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/foto4.jpg" alt="Kenangan 4" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/foto5.jpg" alt="Kenangan 5" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/foto6.jpg" alt="Kenangan 6" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Harapan ke depan -->
+    <section>
+      <div class="pill">Doa & harapan 🤍</div>
+      <h3>Untuk ulang tahun <b>cayangkuu</b> kali ini</h3>
+      <p>
+        Di ulang tahun kamu kali ini, aku nggak minta apa-apa ke Allah buat aku.
+        Aku cuma banyakin nyebut nama kamu di doa aku.
+      </p>
+      <p>
+        Aku minta supaya hari-hari kamu dipenuhi hal-hal yang bikin kamu bahagia,
+        orang-orang yang sayang sama kamu, dan mimpi-mimpi yang satu per satu jadi nyata.
+      </p>
+      <p>
+        Kalau suatu hari kamu capek, ingat ya:
+        ada satu orang yang selalu bangga sama kamu, selalu dukung kamu, dan selalu
+        sayang sama kamu… itu aku, yang lagi ngetik ini buat <b>cayangkuu</b>. 💞
+      </p>
+    </section>
+
+    <!-- Penutup -->
+    <section class="center">
+      <div class="emoji-big">🎂🎉</div>
+      <h3>Happy Birthday sekali lagi, cayangkuu.</h3>
+      <p>
+        Terima kasih sudah lahir ke dunia, dan terima kasih sudah mau hadir di hidup aku.
+        Semoga setelah kamu tutup halaman website ini, yang tetap kebuka adalah
+        rasa sayang aku ke kamu. (Cieee 😝)
+      </p>
+      <p style="margin-top: 1rem;">
+        Dengan penuh sayang,<br />
+        <b>{ pepi }</b>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Dibuat khusus untuk <b>cayangkuu</b> di hari ulang tahunnya. 💗
+  </footer>
+
+</body>
+</html>
